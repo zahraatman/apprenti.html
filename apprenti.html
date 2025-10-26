@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🦀 Le Crabe Croustillant</title>
+  <style>
+    body {
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(#ca9d72, #d0ff00);
+      color: black;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+    }
+
+    h1 { font-size: 2em; margin-bottom: 10px; }
+    h2 { font-size: 1.5em; margin-bottom: 20px; }
+    h3 { font-size: 1.2em; margin-top: 25px; }
+
+    .menu-item {
+      background: rgba(255, 255, 255, 0.2);
+      margin: 10px auto;
+      padding: 15px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #ffcc00;
+      color: #000;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #ff9900;
+      transform: scale(1.05);
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      background: rgba(255, 255, 255, 0.2);
+      margin: 5px auto;
+      padding: 10px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 400px;
+      box-sizing: border-box;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-style: italic;
+      font-size: 0.9em;
+    }
+    @media (max-width: 500px) {
+      h1 { font-size: 1.6em; }
+      h2 { font-size: 1.3em; }
+      .menu-item, li { width: 95%; padding: 12px; }
+      button { width: 90%; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🦀 Bienvenue au Crabe Croustillant !</h1>
+  <h2>🍽️ Menu du jour</h2>
+
+  <div id="menu"></div>
+
+  <h3>Offre spéciale</h3>
+  <button onclick="offreSpeciale()">Je veux mon cookie</button>
+
+  <h3>Règles d’or du restaurant</h3>
+  <ul id="regles"></ul>
+
+  <footer>
+    <p>"Plus de clients = plus de sous = plus de bonheur !" – Mr Krabs</p>
+    <p>⚠️ Toute tentative de vol de recette sera punie par une conversation très longue avec Carlo.</p>
+  </footer>
+
+  <script>
+    const menuItems = [
+      { name: "🍔 Burger Krabby original", desc: "Préparé par Bob l’Éponge" },
+      { name: "🍕 Pizza 'Krabby Krusty'", desc: "Croûte fourrée au fromage 🧀" },
+      { name: "🍟 Frites des abysses", desc: "Croustillantes comme les pinces de Mr Krabs" },
+      { name: "🥤 Boisson gazeuse de méduses", desc: "À consommer avec précaution" }
+    ];
+
+    const regles = [
+      "1 Ne jamais toucher à la recette secrète.",
+      "2 Toujours sourire aux clients.",
+      "3 Ne jamais faire confiance à Plankton."
+    ];
+
+    const menuContainer = document.getElementById("menu");
+    menuItems.forEach(item => {
+      const div = document.createElement("div");
+      div.classList.add("menu-item");
+      div.innerHTML = `<h3>${item.name}</h3><p>${item.desc}</p>`;
+      menuContainer.appendChild(div);
+    });
+
+    const reglesContainer = document.getElementById("regles");
+    regles.forEach(r => {
+      const li = document.createElement("li");
+      li.textContent = r;
+      reglesContainer.appendChild(li);
+    });
+
+    function offreSpeciale() {
+      const phrase = prompt("Dites la phrase magique pour obtenir votre cookie gratuit 🍪");
+      if (phrase && phrase.toLowerCase().includes("je déteste plankton")) {
+        alert("Bravo ! Voici votre cookie gratuit");
+      } else {
+        alert("Hmm... ce n’est pas la bonne phrase ! Pas de cookie pour vous 😈");
+      }
+    }
+  </script>
+</body>
+</html>
